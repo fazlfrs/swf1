@@ -3,7 +3,7 @@
 from ._metrics import sw_accuracy_score, sw_f1_score, sw_precision_score, sw_recall_score
 from ._weights import effective_test_size, similarity_weights
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "sw_f1_score",
