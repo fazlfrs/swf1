@@ -4,10 +4,8 @@ Similarity Weighted F1 (SW-F1) is F1 in which near-duplicate test items share on
 Use it next to F1 when a test set may contain repeated items, overlap with the training data, or padding.
 
 ```
-pip install git+https://github.com/fazlfrs/swf1
+pip install swf1
 ```
-
-A release on PyPI is planned.
 
 ## Quick start
 
