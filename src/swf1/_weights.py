@@ -106,7 +106,8 @@ def _weights_from_similarity(S):
 
 def _to_float(A, name):
     try:
-        return check_array(A, dtype=np.float64, input_name=name)
+        # One memory layout, so that a table and an array with the same values give identical weights.
+        return check_array(A, dtype=np.float64, order="C", input_name=name)
     except (ValueError, TypeError) as err:
         text = str(err)
         if "convert" in text and "float" in text:

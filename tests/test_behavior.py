@@ -107,6 +107,18 @@ def test_dataframe():
         similarity_weights(frame, X_train=frame[list("dcba")])
 
 
+@pytest.mark.parametrize("seed", range(20))
+def test_memory_layout_does_not_change_a_single_digit(seed):  # rounding noise can decide ties between models
+    X = np.random.default_rng(seed).normal(size=(200, 4)) * [1, 10, 0.1, 3] + [0, 5, -2, 100]
+    frame = pd.DataFrame({c: X[:, i] for i, c in enumerate("abcd")})
+    w = similarity_weights(X, width=0.4)
+    np.testing.assert_array_equal(similarity_weights(np.asfortranarray(X), width=0.4), w)
+    np.testing.assert_array_equal(similarity_weights(frame, width=0.4), w)
+    np.testing.assert_array_equal(
+        similarity_weights(frame, X_train=frame[:150], width=0.4), similarity_weights(X, X_train=X[:150], width=0.4)
+    )
+
+
 def test_input_is_not_changed():
     X, y, p = data()
     before = X.copy()
