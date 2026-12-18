@@ -29,6 +29,7 @@ dependencies = ["numpy>=1.22", "scikit-learn>=1.1"]
 test = ["pytest>=7", "pandas>=1.4"]
 
 [project.urls]
+"Paper (arXiv)" = "https://arxiv.org/abs/2612.26974"
 Repository = "https://github.com/fazlfrs/swf1"
 "Paper code and results" = "https://github.com/fazlfrs/similarity-weighted-f1"
 

@@ -2,6 +2,7 @@
 
 Similarity Weighted F1 (SW-F1) is F1 in which near-duplicate test items share one vote.
 Use it next to F1 when a test set may contain repeated items, overlap with the training data, or padding.
+The method is described in [the paper on arXiv](https://arxiv.org/abs/2612.26974).
 
 ```
 pip install swf1
@@ -100,10 +101,27 @@ SW-F1 counts each distinct case once and suits the comparison of methods.
 
 Time grows with the square of the number of test items, and memory stays small. Above 5,000 items, the median distance is estimated from 500,000 random pairs with a fixed seed.
 
-## Paper
+## Citation
+
+If you use SW-F1, please cite the paper:
 
 Fazlourrahman Balouchzahi, Grigori Sidorov and Ildar Batyrshin.
-*Similarity Weighted F1: How Similarity between Objects Affects Model Evaluation.* 2026.
+*Similarity Weighted F1: How Similarity between Objects Affects Model Evaluation.*
+arXiv:2612.26974, 2026. https://arxiv.org/abs/2612.26974
+
+```bibtex
+@misc{balouchzahi2026similarity,
+  title         = {Similarity Weighted {F1}: How Similarity between Objects Affects Model Evaluation},
+  author        = {Balouchzahi, Fazlourrahman and Sidorov, Grigori and Batyrshin, Ildar},
+  year          = {2026},
+  eprint        = {2612.26974},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  doi           = {10.48550/arXiv.2612.26974},
+  url           = {https://arxiv.org/abs/2612.26974}
+}
+```
+
 Code and results of the paper: https://github.com/fazlfrs/similarity-weighted-f1
 
 MIT license.
