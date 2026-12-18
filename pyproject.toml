@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swf1"
+version = "0.1.0"
+description = "Similarity Weighted F1: precision, recall, F1 and accuracy in which near-duplicate test items share one vote"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Fazlourrahman Balouchzahi" },
+  { name = "Grigori Sidorov" },
+  { name = "Ildar Batyrshin" },
+]
+keywords = ["evaluation", "metrics", "f1-score", "near-duplicates", "data-leakage", "scikit-learn"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.22", "scikit-learn>=1.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pandas>=1.4"]
+
+[project.urls]
+Repository = "https://github.com/fazlfrs/swf1"
+"Paper code and results" = "https://github.com/fazlfrs/similarity-weighted-f1"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swf1"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning"]
